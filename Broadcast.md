@@ -1,3 +1,4 @@
+
 企业可以主动发消息给成员，每天可发的数量为：帐号上限数*30人次/天。
 
 消息型应用支持文本、图片、语音、视频、文件、图文等消息类型。
@@ -30,20 +31,9 @@ $broadcast = $app->broadcast;
 $broadcast->by($agentId)->message($message)->toAll()->send();
 ```
 
-### 群发消息给指定部门下成员
-
-当群发对象为全员时忽略本参数
-
-```php
-$broadcast->by($agentId)->message($message)->toParty($partyId1, $partyId2)->send();
-
-//或传入数组
-$broadcast->by($agentId)->message($message)->toParty([$partyId1, $partyId2])->send();
-```
-
 ### 群发消息给指定成员
 
-当群发对象为全员时忽略本参数
+当群发对象为全员时忽略本参数；非`string`或`numeric`类型的用户ID将被忽略
 
 ```php
 $broadcast->by($agentId)->message($message)->toUser($userId1, $userId2)->send();
@@ -52,9 +42,20 @@ $broadcast->by($agentId)->message($message)->toUser($userId1, $userId2)->send();
 $broadcast->by($agentId)->message($message)->toUser([$userId1, $userId2])->send();
 ```
 
+### 群发消息给指定部门下成员
+
+当群发对象为全员时忽略本参数；非`numeric`类型的部门ID将被忽略
+
+```php
+$broadcast->by($agentId)->message($message)->toParty($partyId1, $partyId2)->send();
+
+//或传入数组
+$broadcast->by($agentId)->message($message)->toParty([$partyId1, $partyId2])->send();
+```
+
 ### 群发消息给指定标签下成员
 
-当群发对象为全员时忽略本参数
+当群发对象为全员时忽略本参数；非`numeric`类型的标签ID将被忽略
 
 ```php
 $broadcast->by($agentId)->message($message)->toTag($tagId1, $tagId2)->send();
@@ -75,9 +76,18 @@ $broadcast->by($agentId)->message($message)
                         ->send();
 ```
 
+### 群发保密消息
+
+```php
+$broadcast->by($agentId)->message($message)
+                        ->safe()
+                        ->toUser($userId1, $userId2)
+                        ->send();
+```
+
 ### 注意事项
 
->同一个方法只能调用一次，多次调用后者会覆盖前者
+> 重复调用方法后者会覆盖前者
 
 如下例，最终只会发消息给`UserId`为`$userId2`的成员
 
