@@ -6,7 +6,7 @@
 - [PHP fileinfo 拓展](http://php.net/manual/en/book.fileinfo.php) 素材管理模块需要用到
 
 
-Laravel 5 拓展包: [freyo/laravel-entwechat](https://github.com/freyo/laravel-entwecha)
+Laravel 5 拓展包: [freyo/laravel-entwechat](https://github.com/freyo/laravel-entwechat)
 
 ## 安装
 
