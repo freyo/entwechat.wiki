@@ -1,6 +1,3 @@
-title: JSSDK
----
-
 ## 获取实例
 
 ```php
