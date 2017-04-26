@@ -22,10 +22,10 @@ $cacheDriver->setRedis($redis);
 
 $options = [
     'debug'  => false,
-    'app_id' => $wechatInfo['app_id'],
-    'secret' => $wechatInfo['app_secret'],
+    'corp_id' => $wechatInfo['corp_id'],
+    'secret' => $wechatInfo['secret'],
     'token'  => $wechatInfo['token'],
-    'aes_key' => $wechatInfo['aes_key'], // 可选
+    'aes_key' => $wechatInfo['aes_key'],
     'cache'   => $cacheDriver,
 ];
 
