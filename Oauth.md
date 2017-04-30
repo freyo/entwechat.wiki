@@ -248,5 +248,4 @@ header('location:'. $targetUrl); // 跳转到 user/profile
 上面的例子呢都是基于 `$_SESSION` 来保持会话的，在微信客户端中，你可以结合 COOKIE 来存储，但是有效期平台不一样时间也不一样，好像 Android 的失效会快一些，不过基本也够用了。
 
 
-更多关于网页授权请参考： http://qydev.weixin.qq.com/wiki/index.php?title=%E8%BA%AB%E4%BB%BD%E9%AA%8C%E8%AF%81
-更多关于网页登录请参考：(http://qydev.weixin.qq.com/wiki/index.php?title=%E6%88%90%E5%91%98%E7%99%BB%E5%BD%95%E6%8E%88%E6%9D%83
+更多关于授权与登录请参考官方文档： http://qydev.weixin.qq.com/wiki
