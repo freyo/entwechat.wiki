@@ -40,6 +40,6 @@ $staff->lists($type);
 $staff->message($message)->by($type, $id)->to($type, $id)->send();
 ```
 
-> `$message` 为消息对象，请参考：[消息](messages.html)
+> `$message` 为消息对象，请参考：[消息](Message)
 
 关于更多客服接口信息请参考微信官方文档：http://qydev.weixin.qq.com/wiki/
