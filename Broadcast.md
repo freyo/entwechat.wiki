@@ -33,7 +33,7 @@ $broadcast->message($message)->by($agentId)->toAll()->send();
 
 ### 群发消息给指定成员
 
-当群发对象为全员时忽略本参数；非`string`或`numeric`类型的用户ID将被忽略
+当群发对象为全员时忽略本参数
 
 ```php
 $broadcast->message($message)->by($agentId)->toUser($userId1, $userId2)->send();
@@ -44,7 +44,7 @@ $broadcast->message($message)->by($agentId)->toUser([$userId1, $userId2])->send(
 
 ### 群发消息给指定部门下成员
 
-当群发对象为全员时忽略本参数；非`numeric`类型的部门ID将被忽略
+当群发对象为全员时忽略本参数
 
 ```php
 $broadcast->message($message)->by($agentId)->toParty($partyId1, $partyId2)->send();
@@ -55,7 +55,7 @@ $broadcast->message($message)->by($agentId)->toParty([$partyId1, $partyId2])->se
 
 ### 群发消息给指定标签下成员
 
-当群发对象为全员时忽略本参数；非`numeric`类型的标签ID将被忽略
+当群发对象为全员时忽略本参数
 
 ```php
 $broadcast->message($message)->by($agentId)->toTag($tagId1, $tagId2)->send();
