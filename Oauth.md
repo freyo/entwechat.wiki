@@ -103,6 +103,20 @@ OAuth是一个关于授权（authorization）的开放网络标准，在全世�
 4. 授权后回调URI，得到授权码和过期时间 授权流程完成后，会进入回调URI，并在URL参数中返回授权码(redirect_url?auth_code=xxx)
 5. 利用授权码调用企业号的相关API 在得到授权码后，企业或服务商可以使用授权码换取登录授权信息。
 
+#### 企业微信网页登录
+
+1. 开启网页接入
+
+在企业微信的管理端后台，进入需要开启的目标应用，点击企业微信授权登录的“设置”，然后点击 “设置授权回调域”，输入回调域名，点击“保存”。
+
+**授权 URL**: `https://open.work.weixin.qq.com/wwopen/sso/qrConnect`
+
+**agentid**: 授权方的网页应用ID，在具体的网页应用中查看
+
+为了满足网站更定制化的需求，官方还提供了第二种获取code的方式，支持网站将企业微信登录二维码内嵌到自己页面中，用户使用企业微信扫码授权后通过JS将code返回给网站。
+
+JS企业微信登录主要用途：网站希望用户在网站内就能完成登录，无需跳转到企业微信域下登录后再返回，提升企业微信登录的流畅性与成功率。 网站内嵌二维码企业微信登录JS实现办法详见 [官方文档](http://work.weixin.qq.com/api/doc#10719/使用说明)
+
 ## 逻辑组成
 
 从上面我们所描述的授权流程来看，我们至少有3个页面：
@@ -137,6 +151,13 @@ $response = $app->auth->with(['usertype' => 'member'])
                           ->redirect();
 ```
 
+企业微信网页登录：
+
+```php
+$response = $app->auth_work->with(['agentid' => $agentId])
+                          ->redirect();
+```
+
 当你的应用是分布式架构且没有会话保持的情况下，你需要自行设置请求对象以实现会话共享。比如在 [Laravel](http://laravel.com) 框架中支持Session储存在Redis中，那么需要这样：
 
 网页授权：
@@ -159,6 +180,17 @@ $response = $app->auth->with(['usertype' => 'member'])
 
 //回调后获取user时也要设置$request对象
 //$user = $app->auth->setRequest($request)->user();
+```
+
+企业微信网页登录：
+
+```php
+$response = $app->auth_work->with(['agentid' => $agentId])
+                          ->setRequest($request)
+                          ->redirect();
+
+//回调后获取user时也要设置$request对象
+//$user = $app->auth_work->setRequest($request)->user();
 ```
 
 它的返回值 `$response` 是一个 [Symfony\Component\HttpFoundation\RedirectResponse](http://api.symfony.com/3.0/Symfony/Component/HttpFoundation/RedirectResponse.html) 实例。
