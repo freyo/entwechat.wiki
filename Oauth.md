@@ -117,7 +117,7 @@ OAuth是一个关于授权（authorization）的开放网络标准，在全世�
 
 **授权 URL**: `https://open.work.weixin.qq.com/wwopen/sso/qrConnect`
 
-**agentid**: 授权方的网页应用ID，在具体的网页应用中查看
+> 当 `scope` 是 `snsapi_userinfo` 或 `snsapi_privateinfo` 时，参数 `agentid` 必填。
 
 为了满足网站更定制化的需求，官方还提供了第二种获取code的方式，支持网站将企业微信登录二维码内嵌到自己页面中，用户使用企业微信扫码授权后通过JS将code返回给网站。
 
@@ -147,6 +147,7 @@ JS企业微信登录主要用途：网站希望用户在网站内就能完成登
 
 ```php
 $response = $app->oauth->scopes(['snsapi_userinfo'])
+                          ->with(['agentid' => $agentId])
                           ->redirect();
 ```
 
