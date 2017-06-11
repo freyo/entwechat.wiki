@@ -7,7 +7,7 @@ use EntWeChat\Foundation\Application;
 $app = new Application($options);
 
 $js = $app->js;
-$js_contact = $app->js_contact;
+$js_contact = $app->js_contact; //企业微信暂不支持
 ```
 
 ## API
@@ -21,7 +21,7 @@ example:
 我们可以生成js配置文件：
 
 ```js
-<script src="http://res.wx.qq.com/open/js/jweixin-1.0.0.js" type="text/javascript" charset="utf-8"></script>
+<script src="https://res.wx.qq.com/open/js/jweixin-1.2.0.js" type="text/javascript" charset="utf-8"></script>
 <script type="text/javascript" charset="utf-8">
     wx.config(<?php echo $js->config(array('onMenuShareQQ', 'onMenuShareWeibo'), true) ?>);
 </script>
@@ -29,7 +29,7 @@ example:
 结果如下：
 
 ```js
-<script src="http://res.wx.qq.com/open/js/jweixin-1.0.0.js" type="text/javascript" charset="utf-8"></script>
+<script src="https://res.wx.qq.com/open/js/jweixin-1.2.0.js" type="text/javascript" charset="utf-8"></script>
 <script type="text/javascript" charset="utf-8">
 wx.config({
     debug: true,
