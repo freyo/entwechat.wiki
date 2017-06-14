@@ -147,22 +147,23 @@ JS企业微信登录主要用途：网站希望用户在网站内就能完成登
 
 ```php
 $response = $app->oauth->scopes(['snsapi_userinfo'])
-                          ->with(['agentid' => $agentId])
-                          ->redirect();
+                       ->with(['agentid' => $agentId])
+                       ->redirect();
 ```
 
 网页登录：
 
 ```php
 $response = $app->auth->with(['usertype' => 'member'])
-                          ->redirect();
+                      ->redirect();
 ```
 
 企业微信网页登录：
 
 ```php
-$response = $app->auth_work->with(['agentid' => $agentId])
-                          ->redirect();
+$response = $app->auth_work->scopes(['snsapi_userinfo'])
+                           ->with(['agentid' => $agentId])
+                           ->redirect();
 ```
 
 当你的应用是分布式架构且没有会话保持的情况下，你需要自行设置请求对象以实现会话共享。比如在 [Laravel](http://laravel.com) 框架中支持Session储存在Redis中，那么需要这样：
@@ -171,8 +172,8 @@ $response = $app->auth_work->with(['agentid' => $agentId])
 
 ```php
 $response = $app->oauth->scopes(['snsapi_userinfo'])
-                          ->setRequest($request)
-                          ->redirect();
+                       ->setRequest($request)
+                       ->redirect();
 
 //回调后获取user时也要设置$request对象
 //$user = $app->oauth->setRequest($request)->user();
@@ -182,8 +183,8 @@ $response = $app->oauth->scopes(['snsapi_userinfo'])
 
 ```php
 $response = $app->auth->with(['usertype' => 'member'])
-                          ->setRequest($request)
-                          ->redirect();
+                      ->setRequest($request)
+                      ->redirect();
 
 //回调后获取user时也要设置$request对象
 //$user = $app->auth->setRequest($request)->user();
@@ -192,9 +193,10 @@ $response = $app->auth->with(['usertype' => 'member'])
 企业微信网页登录：
 
 ```php
-$response = $app->auth_work->with(['agentid' => $agentId])
-                          ->setRequest($request)
-                          ->redirect();
+$response = $app->auth_work->scopes(['snsapi_userinfo'])
+                           ->with(['agentid' => $agentId])
+                           ->setRequest($request)
+                           ->redirect();
 
 //回调后获取user时也要设置$request对象
 //$user = $app->auth_work->setRequest($request)->user();
