@@ -7,14 +7,14 @@ use EntWeChat\Foundation\Application;
 $app = new Application($options);
 
 $js = $app->js;
-$js_contact = $app->js_contact; //企业微信暂不支持
+$js_contact = $app->js_contact; //微信企业号专用
 ```
 
 ## API
 
 - `$js->config(array $APIs, $debug = false, $beta = false, $json = true);` 获取JSSDK的配置数组，默认返回 JSON 字符串，当 `$json` 为 `false` 时返回数组，你可以直接使用到网页中。
 - `$js->setUrl($url)` 设置当前URL，如果不想用默认读取的URL，可以使用此方法手动设置，通常不需要。
-- `$js_contact->config(array $params, $json = true);` 验证企业号管理组权限，用于打开企业通讯录选人。**（企业微信暂不支持）**
+- `$js_contact->config(array $params, $json = true);` 验证企业号管理组权限，用于打开企业通讯录选人。**（微信企业号专用）**
 
 example:
 
@@ -42,7 +42,7 @@ wx.config({
 </script>
 ```
 
-## 微信企业号专有接口（企业微信暂不支持）
+## 微信企业号专有接口
 
 ### 创建企业会话
 
@@ -164,6 +164,61 @@ document.querySelector('#sendEnterpriseChat_link_invoke').onclick = function() {
         })
     });
 }
+```
+
+## 企业微信专有接口
+
+### 创建企业会话
+
+> 此接口在企业微信2.0及以后版本支持
+
+```javascript
+wx.openEnterpriseChat({
+    userIds: 'zhangshan;lisi;wangwu',    // 必填，参与会话的成员列表。格式为userid1;userid2;...，用分号隔开，最大限制为2000个。userid单个时为单聊，多个时为群聊。
+    groupName: 'openEnterpriseChat讨论组',  // 必填，会话名称。单聊时该参数传入空字符串""即可。
+    success: function(res) {
+        // 回调
+    },
+    fail: function(res) {
+        if(res.errMsg.indexOf('function not exist') > -1){
+            alert('版本过低请升级')
+        }
+    }
+});
+```
+
+### 打开企业通讯录选人
+
+> 此接口在企业微信1.3.11及以后版本支持，微信6.5.10及以后版本支持
+
+```javascript
+WeixinJSBridge.invoke("selectEnterpriseContact", {
+        "fromDepartmentId": -1,// 必填，-1表示打开的通讯录从自己所在部门开始展示, 0表示从最上层开始
+        "mode": "single",// 必填，选择模式，single表示单选，multi表示多选
+        "type": ["department", "user"],// 必填，选择限制类型，指定department、user中的一个或者多个
+        "selectedDepartmentIds": [2,3],// 非必填，已选部门ID列表
+        "selectedUserIds": ["lisi","lisi2"]// 非必填，已选用户ID列表
+    },function(res){
+        if (res.err_msg == "selectEnterpriseContact:ok")
+        {
+            var selectedDepartmentList = res.result.departmentList;// 已选的部门列表
+            for (var i = 0; i < selectedDepartmentList.length; i++)
+            {
+                var department = selectedDepartmentList[i];
+                var departmentId = department.id;// 已选的单个部门ID
+                var departemntName = department.name;// 已选的单个部门名称
+            }
+            var selectedUserList = res.result.userList; // 已选的成员列表
+            for (var i = 0; i < selectedUserList.length; i++)
+            {
+                var user = selectedUserList[i];
+                var userId = user.id; // 已选的单个成员ID
+                var userName = user.name;// 已选的单个成员名称
+                var userAvatar= user.avatar;// 已选的单个成员头像
+            }
+        }
+    }
+);
 ```
 
 更多 JSSDK 的使用请参考 [微信官方文档](http://qydev.weixin.qq.com/wiki/) 中 **JSSDK章节**
