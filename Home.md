@@ -1,11 +1,11 @@
 Welcome to the entwechat wiki!
 
-> 微信企业号现已升级为企业微信，两者接口略有不同，请注意。
+> 企业号升级为企业微信后，部分原企业号接口会有变更。详细请参考 [与企业号接口差异](http://work.weixin.qq.com/api/doc#11385)
 
 ### 官方文档
 
 - [微信企业号](http://qydev.weixin.qq.com/wiki/)
-- [企业微信](http://work.weixin.qq.com/api/doc)（独立于微信的一个APP）
+- [企业微信](http://work.weixin.qq.com/api/doc)
 
 ### 环境需求
 
